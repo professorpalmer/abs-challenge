@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  /* Umpire's call card -- deep navy/charcoal with neon strike zone accents */
+  --color-bg: #0b0f1a;          /* deep navy night */
+  --color-surface: #131826;      /* card surface */
+  --color-surface-2: #1c2233;    /* elevated surface */
+  --color-ink: #e7ecf6;          /* primary text (soft white) */
+  --color-ink-muted: #9aa3b8;    /* secondary text */
+  --color-ink-faint: #5a6275;    /* tertiary text */
+  --color-rule: #283146;         /* hairline borders */
+
+  /* Decision tokens */
+  --color-strike: #b5e853;       /* called strike / "challenge!" -- neon lime */
+  --color-strike-soft: #82b03a;
+  --color-ball: #4a7fff;         /* called ball / "save it" -- cool blue */
+  --color-ball-soft: #2b5cd6;
+  --color-overturn: #ff5a7a;     /* OVERTURNED -- the headline event */
+  --color-overturn-soft: #c83555;
+  --color-zone: #ffd34d;         /* strike-zone outline -- warm gold */
+  --color-zone-soft: #b9963a;
+
+  /* Charts */
+  --color-chart-baseline: #5a6275;
+  --color-chart-improved: #b5e853;
+  --color-chart-grid: #1f2638;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-rule: var(--color-rule);
+  --color-strike: var(--color-strike);
+  --color-strike-soft: var(--color-strike-soft);
+  --color-ball: var(--color-ball);
+  --color-ball-soft: var(--color-ball-soft);
+  --color-overturn: var(--color-overturn);
+  --color-overturn-soft: var(--color-overturn-soft);
+  --color-zone: var(--color-zone);
+  --color-zone-soft: var(--color-zone-soft);
+  --color-chart-baseline: var(--color-chart-baseline);
+  --color-chart-improved: var(--color-chart-improved);
+  --color-chart-grid: var(--color-chart-grid);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-zone);
+  color: var(--color-bg);
+}
+
+/* Number tabular figures */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle scanline / grid texture for hero */
+.zone-bg {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 50% 38%, rgba(255, 211, 77, 0.06) 0%, transparent 45%),
+    linear-gradient(rgba(255, 211, 77, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 211, 77, 0.02) 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+}
+
+/* Animated draw-in for SVG paths */
+@keyframes draw-path {
+  to { stroke-dashoffset: 0; }
+}
+
+.draw-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw-path 2s ease-out forwards;
+}
+
+@keyframes pulse-zone {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+.pulse-zone {
+  animation: pulse-zone 2.4s ease-in-out infinite;
+}

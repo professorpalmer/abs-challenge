@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.ipynb_checkpoints/
+
+# Data: ignore caches, keep distilled artifacts
+data/pitches/
+data/challenges/
+data/pitches_raw.parquet
+data/eda_sample_pitches.parquet
+data/eda_sample_challenges.parquet
+data/fetch.log
+data/opportunities.parquet
+data/savant_benchmark/*.csv
+data/models.pkl
+
+# Node / Next.js
+node_modules/
+.next/
+.vercel/
+out/
+
+# Editor
+.DS_Store
+.env
+.env.local
+.idea/
+.vscode/
