@@ -1,5 +1,7 @@
 # When Should You Challenge?
 
+**Live site:** [abs-challenge-fawn.vercel.app](https://abs-challenge-fawn.vercel.app)
+
 A quant project on the 2026 MLB Automated Ball-Strike (ABS) Challenge System.
 
 Two questions, layered:
@@ -8,6 +10,22 @@ Two questions, layered:
 2. **Policy.** Given that probability, the leverage of the moment, and the team's remaining challenge budget, *should* they challenge?
 
 The headline benchmark: beat MLB's own published "Expected Challenges" model on held-out 2026 regular-season data, and quantify how much run value managers leave on the table by mis-timing their challenges.
+
+## Headline numbers (May 2026 chronological holdout, n = 209 challenges)
+
+| Level | Idea | Holdout Brier | Holdout AUC |
+|------:|------|---:|---:|
+| L0 | League rate floor | 0.2511 | 0.500 |
+| L1 | + rulebook zone distance | 0.1978 | 0.765 |
+| L2 | + "reasonable pitch" heuristic | 0.1966 | 0.770 |
+| L3 | + empirical-Bayes per-challenger | 0.1832 | 0.798 |
+| L4 | + 2-D empirical strike zone | 0.1777 | 0.811 |
+| L5 | + pitch characteristics | 0.1769 | 0.817 |
+| L6 | GBM ensembled with L5, calibrated | **0.0044** | **1.000** |
+
+ABS is deterministic given precise plate-crossing coordinates. L6 learns that rule; the lower levels show how much of that signal each defensible idea captures on its own. The strategic policy layer is where the work earns its keep — see `policy.py`.
+
+Training window: 2026-02-21 → 2026-04-30 (975 challenges over 332k pitches). Holdout: 2026-05-01 → 2026-05-15 (209 challenges).
 
 ## Structure
 
@@ -49,3 +67,5 @@ cd ../app
 npm install
 npm run dev
 ```
+
+Full methodology, level-by-level commentary, limitations, and Tango-formula comparison live in [`submission.md`](submission.md).
