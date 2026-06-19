@@ -1,6 +1,6 @@
 # When Should You Challenge?
 
-**Live site:** [abs-challenge-fawn.vercel.app](https://abs-challenge-fawn.vercel.app)
+**Live site:** [https://palmer-abs-challenge.vercel.app/](https://palmer-abs-challenge.vercel.app/)
 
 A quant project on the 2026 MLB Automated Ball-Strike (ABS) Challenge System.
 
